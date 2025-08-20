@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Hospital Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <header class="hero-section">
+            <div class="container">
+                <nav class="navbar">
+                    <div class="logo">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>MediCare</span>
+                    </div>
+                </nav>
+                
+                <div class="hero-content">
+                    <h1>Welcome to MediCare</h1>
+                    <p>Your trusted healthcare management platform. Book appointments, manage consultations, and access your medical records all in one place.</p>
+                    
+                    <div class="role-selection">
+                        <h2>Choose Your Role</h2>
+                        <div class="role-buttons">
+                            <button class="role-btn" onclick="showAuth('patient')">
+                                <i class="fas fa-user"></i>
+                                <span>Patient Login/Signup</span>
+                            </button>
+                            <button class="role-btn" onclick="showAuth('doctor')">
+                                <i class="fas fa-user-md"></i>
+                                <span>Doctor Login/Signup</span>
+                            </button>
+                            <button class="role-btn" onclick="showAuth('receptionist')">
+                                <i class="fas fa-desk"></i>
+                                <span>Receptionist Login</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Test Login Section -->
+                    <div class="test-login" style="margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                      <h3>🧪 Quick Test Login</h3>
+                      <p style="margin-bottom: 15px;">Click these buttons to test login directly:</p>
+                      <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                        <button onclick="testLogin('patient')" class="btn" style="background: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer;">
+                          Test Patient Login
+                        </button>
+                        <button onclick="testLogin('doctor')" class="btn" style="background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer;">
+                          Test Doctor Login
+                        </button>
+                        <button onclick="testLogin('receptionist')" class="btn" style="background: #6f42c1; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer;">
+                          Test Receptionist Login
+                        </button>
+                      </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Authentication Section -->
+        <section id="auth-section" class="auth-section hidden">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="auth-header">
+                        <h2 id="auth-title">Patient Authentication</h2>
+                        <button class="close-btn" onclick="hideAuth()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="auth-tabs">
+                        <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                        <button class="tab-btn" id="signup-tab" onclick="switchTab('signup')">Signup</button>
+                    </div>
+                    
+                    <form id="auth-form" class="auth-form">
+                        <div id="login-fields" class="form-fields">
+                            <div class="form-group">
+                                <label for="login-email">Email</label>
+                                <input type="email" id="login-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" required>
+                            </div>
+                        </div>
+                        
+                        <div id="signup-fields" class="form-fields hidden">
+                            <div class="form-group">
+                                <label for="signup-name">Full Name</label>
+                                <input type="text" id="signup-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signup-email">Email</label>
+                                <input type="email" id="signup-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signup-password">Password</label>
+                                <input type="password" id="signup-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="signup-phone">Phone Number</label>
+                                <input type="tel" id="signup-phone" required>
+                            </div>
+                            
+                            <!-- Role-specific fields -->
+                            <div id="patient-fields" class="role-fields">
+                                <div class="form-group">
+                                    <label for="patient-id">Patient ID (Optional)</label>
+                                    <input type="text" id="patient-id">
+                                </div>
+                                <div class="form-group">
+                                    <label for="date-of-birth">Date of Birth</label>
+                                    <input type="date" id="date-of-birth" required>
+                                </div>
+                            </div>
+                            
+                            <div id="doctor-fields" class="role-fields hidden">
+                                <div class="form-group">
+                                    <label for="license-number">Medical License Number</label>
+                                    <input type="text" id="license-number" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="specialization">Specialization</label>
+                                    <select id="specialization" required>
+                                        <option value="">Select Specialization</option>
+                                        <option value="cardiology">Cardiology</option>
+                                        <option value="dermatology">Dermatology</option>
+                                        <option value="neurology">Neurology</option>
+                                        <option value="orthopedics">Orthopedics</option>
+                                        <option value="pediatrics">Pediatrics</option>
+                                        <option value="psychiatry">Psychiatry</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="experience">Years of Experience</label>
+                                    <input type="number" id="experience" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="consultation-fee">Consultation Fee ($)</label>
+                                    <input type="number" id="consultation-fee" min="0" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <span id="submit-text">Login</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Patient Dashboard -->
+    <div id="patient-dashboard" class="page">
+        <header class="dashboard-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>MediCare</span>
+                    </div>
+                    <div class="user-info">
+                        <span id="patient-name">Welcome, Patient</span>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="#" onclick="showPatientSection('overview')" class="nav-link active">
+                        <i class="fas fa-tachometer-alt"></i> Overview
+                    </a></li>
+                    <li><a href="#" onclick="showPatientSection('departments')" class="nav-link">
+                        <i class="fas fa-hospital"></i> Departments
+                    </a></li>
+                    <li><a href="#" onclick="showPatientSection('appointments')" class="nav-link">
+                        <i class="fas fa-calendar-check"></i> My Appointments
+                    </a></li>
+                    <li><a href="#" onclick="showPatientSection('records')" class="nav-link">
+                        <i class="fas fa-file-medical"></i> Medical Records
+                    </a></li>
+                    <li><a href="#" onclick="showPatientSection('upload')" class="nav-link">
+                        <i class="fas fa-upload"></i> Upload Records
+                    </a></li>
+                    <li><a href="#" onclick="showPatientSection('notifications')" class="nav-link">
+                        <i class="fas fa-bell"></i> Notifications
+                    </a></li>
+                </ul>
+            </nav>
+
+            <main class="main-content">
+                <!-- Overview Section -->
+                <section id="patient-overview" class="content-section active">
+                    <h2>Dashboard Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <div class="stat-info">
+                                <h3 id="upcoming-appointments">0</h3>
+                                <p>Upcoming Appointments</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-file-medical"></i>
+                            <div class="stat-info">
+                                <h3 id="total-records">0</h3>
+                                <p>Medical Records</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-bell"></i>
+                            <div class="stat-info">
+                                <h3 id="unread-notifications">0</h3>
+                                <p>New Notifications</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div id="recent-activity-list" class="activity-list">
+                            <p class="no-data">No recent activity</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Departments Section -->
+                <section id="patient-departments" class="content-section">
+                    <h2>Medical Departments</h2>
+                    <div class="departments-grid" id="departments-grid">
+                        <!-- Departments will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Appointments Section -->
+                <section id="patient-appointments" class="content-section">
+                    <h2>My Appointments</h2>
+                    <div class="appointments-container">
+                        <div class="appointments-header">
+                            <button class="btn btn-primary" onclick="showPatientSection('departments')">
+                                <i class="fas fa-plus"></i> Book New Appointment
+                            </button>
+                        </div>
+                        <div id="appointments-list" class="appointments-list">
+                            <!-- Appointments will be loaded here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Medical Records Section -->
+                <section id="patient-records" class="content-section">
+                    <h2>Medical Records</h2>
+                    <div id="records-list" class="records-list">
+                        <!-- Records will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Upload Records Section -->
+                <section id="patient-upload" class="content-section">
+                    <h2>Upload Medical Records</h2>
+                    <div class="upload-container">
+                        <div class="upload-instructions">
+                            <h3>Upload Your Medical Records</h3>
+                            <p>You can upload your existing medical records, lab reports, prescriptions, and other medical documents. Supported formats: PDF, JPG, PNG, DOC, DOCX</p>
+                        </div>
+                        
+                        <div class="upload-form-container">
+                            <form id="upload-form" class="upload-form">
+                                <div class="form-group">
+                                    <label for="record-title">Record Title *</label>
+                                    <input type="text" id="record-title" placeholder="e.g., Blood Test Report, X-Ray, Prescription" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="record-type">Record Type *</label>
+                                    <select id="record-type" required>
+                                        <option value="">Select Record Type</option>
+                                        <option value="lab-report">Lab Report</option>
+                                        <option value="prescription">Prescription</option>
+                                        <option value="xray">X-Ray</option>
+                                        <option value="mri">MRI Scan</option>
+                                        <option value="ct-scan">CT Scan</option>
+                                        <option value="ultrasound">Ultrasound</option>
+                                        <option value="ecg">ECG/EKG</option>
+                                        <option value="vaccination">Vaccination Record</option>
+                                        <option value="discharge-summary">Discharge Summary</option>
+                                        <option value="consultation">Consultation Notes</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="record-date">Record Date *</label>
+                                    <input type="date" id="record-date" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="doctor-name">Doctor/Hospital Name</label>
+                                    <input type="text" id="doctor-name" placeholder="Dr. Smith / City Hospital">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="record-description">Description</label>
+                                    <textarea id="record-description" rows="3" placeholder="Brief description of the record or any important notes"></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="record-files">Upload Files *</label>
+                                    <div class="file-upload-area" id="file-upload-area">
+                                        <input type="file" id="record-files" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" style="display: none;">
+                                        <div class="upload-placeholder">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <p>Click to select files or drag and drop</p>
+                                            <small>Maximum file size: 10MB per file</small>
+                                        </div>
+                                        <div id="file-preview" class="file-preview"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-secondary" onclick="resetUploadForm()">
+                                        <i class="fas fa-times"></i> Clear
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-upload"></i> Upload Records
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <div class="uploaded-records">
+                            <h3>Recently Uploaded Records</h3>
+                            <div id="uploaded-records-list" class="uploaded-records-list">
+                                <!-- Recently uploaded records will appear here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Notifications Section -->
+                <section id="patient-notifications" class="content-section">
+                    <h2>Notifications</h2>
+                    <div id="notifications-list" class="notifications-list">
+                        <!-- Notifications will be loaded here -->
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Doctor Dashboard -->
+    <div id="doctor-dashboard" class="page">
+        <header class="dashboard-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>MediCare</span>
+                    </div>
+                    <div class="user-info">
+                        <span id="doctor-name">Welcome, Doctor</span>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-container">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="#" onclick="showDoctorSection('overview')" class="nav-link active">
+                        <i class="fas fa-tachometer-alt"></i> Overview
+                    </a></li>
+                    <li><a href="#" onclick="showDoctorSection('appointments')" class="nav-link">
+                        <i class="fas fa-calendar-check"></i> Appointments
+                    </a></li>
+                    <li><a href="#" onclick="showDoctorSection('patients')" class="nav-link">
+                        <i class="fas fa-users"></i> Patients
+                    </a></li>
+                    <li><a href="#" onclick="showDoctorSection('schedule')" class="nav-link">
+                        <i class="fas fa-clock"></i> Schedule
+                    </a></li>
+                    <li><a href="#" onclick="showDoctorSection('payments')" class="nav-link">
+                        <i class="fas fa-dollar-sign"></i> Payments
+                    </a></li>
+                </ul>
+            </nav>
+
+            <main class="main-content">
+                <!-- Doctor Overview Section -->
+                <section id="doctor-overview" class="content-section active">
+                    <h2>Dashboard Overview</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-day"></i>
+                            <div class="stat-info">
+                                <h3 id="today-appointments">0</h3>
+                                <p>Today's Appointments</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <div class="stat-info">
+                                <h3 id="total-patients">0</h3>
+                                <p>Total Patients</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-dollar-sign"></i>
+                            <div class="stat-info">
+                                <h3 id="monthly-earnings">$0</h3>
+                                <p>Monthly Earnings</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Doctor Appointments Section -->
+                <section id="doctor-appointments" class="content-section">
+                    <h2>Appointments Management</h2>
+                    <div class="appointments-filter">
+                        <select id="appointment-filter" onchange="filterDoctorAppointments()">
+                            <option value="all">All Appointments</option>
+                            <option value="today">Today</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <div id="doctor-appointments-list" class="appointments-list">
+                        <!-- Doctor appointments will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Patients Section -->
+                <section id="doctor-patients" class="content-section">
+                    <h2>Patient Records</h2>
+                    <div id="doctor-patients-list" class="patients-list">
+                        <!-- Patient records will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Schedule Section -->
+                <section id="doctor-schedule" class="content-section">
+                    <h2>Schedule Management</h2>
+                    <div class="schedule-controls">
+                        <button class="btn btn-primary" onclick="openScheduleModal()">
+                            <i class="fas fa-plus"></i> Add Time Slot
+                        </button>
+                    </div>
+                    <div id="doctor-schedule-list" class="schedule-list">
+                        <!-- Schedule will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Payments Section -->
+                <section id="doctor-payments" class="content-section">
+                    <h2>Payment Management</h2>
+                    <div id="doctor-payments-list" class="payments-list">
+                        <!-- Payments will be loaded here -->
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Book Appointment</h3>
+                <button class="close-btn" onclick="closeModal('booking-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="booking-step-1" class="booking-step active">
+                    <h4>Select Doctor</h4>
+                    <div id="doctors-list" class="doctors-list">
+                        <!-- Doctors will be loaded here -->
+                    </div>
+                </div>
+                
+                <div id="booking-step-2" class="booking-step">
+                    <h4>Select Time Slot</h4>
+                    <div class="date-selector">
+                        <label for="appointment-date">Select Date:</label>
+                        <input type="date" id="appointment-date" onchange="loadTimeSlots()">
+                    </div>
+                    <div id="time-slots" class="time-slots">
+                        <!-- Time slots will be loaded here -->
+                    </div>
+                </div>
+                
+                <div id="booking-step-3" class="booking-step">
+                    <h4>Appointment Details</h4>
+                    <div class="appointment-summary">
+                        <div id="appointment-summary-content">
+                            <!-- Summary will be loaded here -->
+                        </div>
+                        <div class="form-group">
+                            <label for="appointment-reason">Reason for Visit</label>
+                            <textarea id="appointment-reason" rows="3" placeholder="Describe your symptoms or reason for visit"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="booking-step-4" class="booking-step">
+                    <h4>Payment</h4>
+                    <div class="payment-section">
+                        <div class="payment-summary">
+                            <div class="fee-breakdown">
+                                <div class="fee-item">
+                                    <span>Consultation Fee:</span>
+                                    <span id="consultation-fee-display">$0</span>
+                                </div>
+                                <div class="fee-item">
+                                    <span>Platform Fee:</span>
+                                    <span>$5</span>
+                                </div>
+                                <div class="fee-item total">
+                                    <span>Total:</span>
+                                    <span id="total-fee-display">$5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="payment-methods">
+                            <h5>Payment Method</h5>
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment-method" value="card" checked>
+                                    <i class="fas fa-credit-card"></i>
+                                    Credit/Debit Card
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment-method" value="paypal">
+                                    <i class="fab fa-paypal"></i>
+                                    PayPal
+                                </label>
+                            </div>
+                        </div>
+                        <div class="card-details">
+                            <div class="form-group">
+                                <label for="card-number">Card Number</label>
+                                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiry-date">Expiry Date</label>
+                                    <input type="text" id="expiry-date" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV</label>
+                                    <input type="text" id="cvv" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="booking-back-btn" class="btn btn-secondary" onclick="previousBookingStep()" style="display: none;">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button id="booking-next-btn" class="btn btn-primary" onclick="nextBookingStep()">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Details Modal -->
+    <div id="appointment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Appointment Details</h3>
+                <button class="close-btn" onclick="closeModal('appointment-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="appointment-details-content">
+                    <!-- Appointment details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prescription Modal -->
+    <div id="prescription-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Prescription</h3>
+                <button class="close-btn" onclick="closeModal('prescription-modal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="prescription-form">
+                    <div class="form-group">
+                        <label for="prescription-diagnosis">Diagnosis</label>
+                        <textarea id="prescription-diagnosis" rows="3" placeholder="Enter diagnosis"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="prescription-medications">Medications</label>
+                        <textarea id="prescription-medications" rows="4" placeholder="Enter medications and dosage"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="prescription-instructions">Instructions</label>
+                        <textarea id="prescription-instructions" rows="3" placeholder="Enter special instructions"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="prescription-followup">Follow-up Date</label>
+                        <input type="date" id="prescription-followup">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('prescription-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="savePrescription()">Save Prescription</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
